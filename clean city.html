@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clean City Report</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Orbitron', sans-serif;
+    }
+    body {
+      background: linear-gradient(to right, #1f1c2c, #928dab);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+    .form-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+      width: 100%;
+      max-width: 500px;
+    }
+    .form-container h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    input, textarea {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 1em;
+    }
+    input[type="file"] {
+      background: #222;
+      color: #0ff;
+      cursor: pointer;
+    }
+    textarea {
+      resize: none;
+      height: 100px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #0ff;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00e6e6;
+    }
+    .preview {
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    .preview img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>🧹 Clean City Reporter</h2>
+    <div class="preview" id="preview"></div>
+    <input type="file" id="imageInput" accept="image/*" onchange="showPreview(event)" />
+    <textarea id="description" placeholder="Describe the issue..."></textarea>
+    <input type="text" id="mention" placeholder="Mention a representative (@username)" />
+    <button onclick="submitReport()">Submit Report</button>
+  </div>
+
+  <script>
+    function showPreview(event) {
+      const preview = document.getElementById('preview');
+      preview.innerHTML = '';
+      const file = event.target.files[0];
+      if (file) {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        preview.appendChild(img);
+      }
+    }
+
+    function submitReport() {
+      const description = document.getElementById('description').value;
+      const mention = document.getElementById('mention').value;
+      const imageInput = document.getElementById('imageInput');
+      const file = imageInput.files[0];
+
+      if (!description || !file) {
+        alert("Please fill all required fields and upload an image.");
+        return;
+      }
+
+      // Here you will later connect with Firebase to upload the data
+      alert("Report submitted!\nDescription: " + description + "\nMention: " + mention);
+    }
+  </script>
+</body>
+</html>
